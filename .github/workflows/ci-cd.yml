@@ -29,6 +29,8 @@ jobs:
       COMPOSE_PROJECT_NAME: shopease-ci
       SHOPEASE_IMAGE: shopease:ci
       APP_PORT: "3000"
+      # Publish a plain image, without extra build attestations.
+      BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
 
     steps:
       - name: Check out source

@@ -18,6 +18,8 @@ RUN npm ci --omit=dev --no-audit --no-fund
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000
+# Links the published image to its GitHub repository.
+LABEL org.opencontainers.image.source="https://github.com/Okasha-Chaudhry/shopease-lab13"
 COPY --from=production-deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/public ./public
