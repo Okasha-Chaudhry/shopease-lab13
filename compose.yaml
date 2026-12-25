@@ -1,0 +1,41 @@
+name: shopease
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shopease
+      POSTGRES_USER: shopease
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopease_lab_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopease -d shopease"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    # Build from the local Dockerfile, or deploy a previously published image.
+    image: ${SHOPEASE_IMAGE:-shopease:lab13}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PORT: "3000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: shopease
+      DB_USER: shopease
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-shopease_lab_password}
+      DB_SSL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+
+volumes:
+  postgres_data:

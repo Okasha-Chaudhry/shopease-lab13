@@ -1,0 +1,37 @@
+{
+  "name": "okasha-lab-nestjs-ecommerce",
+  "version": "1.1.0",
+  "private": true,
+  "description": "ShopEase NestJS E-commerce Store with React components and centralized state management",
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "dev:react": "vite --host 0.0.0.0",
+    "build:react": "vite build",
+    "build:all": "npm run build:react && npm run build",
+    "start:all": "npm run build:all && npm run start"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.4.0",
+    "@nestjs/core": "^10.4.0",
+    "@nestjs/platform-express": "^10.4.0",
+    "@nestjs/typeorm": "^10.0.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.4",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "typeorm": "^0.3.31"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.4.0",
+    "@types/node": "^20.14.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.11"
+  }
+}

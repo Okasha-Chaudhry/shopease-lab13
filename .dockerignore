@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+public
+.git
+.github
+.npm-cache
+.env
+.env.*
+**/.env
+**/.env.*
+npm-debug.log*
+*.zip
